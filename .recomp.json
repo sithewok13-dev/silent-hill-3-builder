@@ -1,0 +1,31 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Silent Hill 3",
+  "system": "PC (Windows)",
+  "type": "recomp",
+  "project": "Silent Hill 3 for iOS (build your own)",
+  "status": "released",
+  "targets": [
+    "iOS"
+  ],
+  "toolchain": "sh3-nx",
+  "approach": "cutarev's sh3-nx (the PC game's code recompiled to native code) built for iOS by a GitHub Actions builder from the player's own copy",
+  "maintainers": [
+    {
+      "name": "sithewok13-dev",
+      "link": "https://github.com/sithewok13-dev"
+    }
+  ],
+  "links": [
+    {
+      "label": "Install page",
+      "url": "https://sithewok13-dev.github.io/silent-hill-3/"
+    }
+  ],
+  "tags": [
+    "iphone",
+    "touch-controls",
+    "builder"
+  ],
+  "notes": "No IPA is published: players make their own app for free in a private copy of the builder, from their own PC copy of the game. Touch controls, 60 fps, free camera, photo camera, controllers. New and little tested."
+}
