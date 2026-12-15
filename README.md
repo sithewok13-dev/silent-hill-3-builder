@@ -3,10 +3,20 @@
 **Silent Hill 3 on iPhone**, made from your own PC copy of the game. It runs natively (no emulator), with touch
 controls, 60 fps and controller support. GitHub builds it for you, for free, and you can do it all from your phone.
 
+<p align="center"><img src="docs/screenshots/park-entrance-heather-robbie.jpg" alt="Heather walks through a dark, foggy amusement park at night, a bloodied pink rabbit mascot slumped on a bench behind her, the Lakeside Amusement Park sign glowing above." width="100%"></p>
+
+<p align="center">
+<img src="docs/screenshots/cutscene-heather-flashlight-closeup.jpg" alt="Close-up of Heather looking around uneasily, her chest flashlight glaring, the park's neon sign blurred behind her." width="49%">
+<img src="docs/screenshots/park-bench-wide-view.jpg" alt="A wider view of the night-time amusement park entrance: lamp posts in the fog, the rabbit mascot on its bench, Heather standing nearby." width="49%">
+<img src="docs/screenshots/cutscene-heather-robbie-bench.jpg" alt="Heather stands in the dark next to the rabbit mascot on a bench, a blurred bloodied rabbit head in the foreground." width="49%">
+<img src="docs/screenshots/cutscene-heather-knife.jpg" alt="Looking down at Heather as she holds a small knife over the park's metal walkway." width="49%">
+</p>
+
+<sub>Real screenshots: this port running the PC game's files on a computer, so they show the game without the touch buttons. All are from the opening of the game.</sub>
+
 <p align="center"><img src="docs/screenshots/touch-controls.jpg" alt="The touch controls: a move stick under the left thumb, FIRE, AIM and ACTION at the bottom right, MAP, ITEMS and the flashlight at the top left, and the settings tray open under MENU" width="100%"></p>
 
-<sub>The touch controls with the settings tray open, drawn by the port's own code on a plain background (not a
-picture of the game). In the game they sit over the picture. Screenshots from an iPhone are coming soon.</sub>
+<sub>The touch controls with the settings tray open, drawn by the port's own code on a plain background. In the game they sit over the picture.</sub>
 
 **[Make it now](#make-it)** · [What you need](#what-you-need) · [Installing](#installing) · [Playing](#playing)
 
