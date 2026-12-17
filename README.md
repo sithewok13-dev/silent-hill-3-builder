@@ -16,7 +16,7 @@ controls, 60 fps and controller support. GitHub builds it for you, for free, and
 
 <p align="center"><img src="docs/screenshots/touch-controls.jpg" alt="The touch controls: a move stick under the left thumb, FIRE, AIM and ACTION at the bottom right, MAP, ITEMS and the flashlight at the top left, and the settings tray open under MENU" width="100%"></p>
 
-<sub>The touch controls with the settings tray open, drawn by the port's own code on a plain background. In the game they sit over the picture.</sub>
+<sub>The touch controls with the settings tray open, drawn by the port's own code and laid over a real frame of the game, as they look while you play.</sub>
 
 **[Make it now](#make-it)** · [What you need](#what-you-need) · [Installing](#installing) · [Playing](#playing)
 
