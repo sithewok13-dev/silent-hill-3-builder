@@ -183,12 +183,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail  # a failed download is a miss even if tar takes the empty stream as an empty archive
           deps=ios-deps-$(shasum -a 256 port/tools/ios/build-deps.sh | cut -c1-16).tar.xz
           angle=angle-$(shasum -a 256 port/tools/ios/build-angle.sh | cut -c1-16).tar.xz
           base=https://github.com/$PORT_REPO/releases/download/ios-parts
           mkdir -p port/build
-          if curl -fsSL --retry 3 "$base/$deps" | tar -xJ -C port/build; then echo "parts: $deps"; else echo "deps=build" >> "$GITHUB_OUTPUT"; fi
-          if curl -fsSL --retry 3 "$base/$angle" | tar -xJ -C port/build; then echo "parts: $angle"; else echo "angle=build" >> "$GITHUB_OUTPUT"; fi
+          if curl -fsSL --retry 3 "$base/$deps" | tar -xJ -C port/build; then echo "parts: $deps"; else
+            echo "::warning::The ready-made SDL2 ($deps) would not download: this build makes it itself, some minutes more."
+            echo "deps=build" >> "$GITHUB_OUTPUT"; fi
+          if curl -fsSL --retry 3 "$base/$angle" | tar -xJ -C port/build; then echo "parts: $angle"; else
+            echo "::warning::The ready-made ANGLE ($angle) would not download: this build makes it itself, about an hour more (some 600 of your monthly build minutes)."
+            echo "angle=build" >> "$GITHUB_OUTPUT"; fi
 
       - name: Build SDL2 (only when no ready-made ones match)
         if: steps.parts.outputs.deps == 'build'
