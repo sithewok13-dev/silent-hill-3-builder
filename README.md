@@ -131,7 +131,9 @@ Only the app is rebuilt (about 15 minutes). Install the new SH3.ipa the same way
 ## Good to know
 
 - **Keep your copy private** and don't share the app or game files: they're made from your game.
-- A free GitHub account's 2,000 monthly build minutes cover many builds; one uses under a tenth.
+- A free GitHub account has 2,000 build minutes a month, but in a private copy every Mac minute counts as 10:
+  a build uses about 150–200 of them (an update about 150), so about ten builds a month. If the ready-made parts
+  don't download, the build makes them itself (it warns you): an hour more on the Mac, some 600 minutes more.
 - Saves are in *Files > On My iPhone > Silent Hill 3 > savedata*.
 - Problems? The app writes `sh3.log` (and `sh3-crash.log` after a crash) in the same Files folder.
 
