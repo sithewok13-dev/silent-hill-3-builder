@@ -82,11 +82,16 @@ jobs:
           # an archive inside the archive (an .iso in a .zip, say): unpack that too
           inner=$(find in -maxdepth 3 -type f \( -iname '*.iso' -o -iname '*.zip' -o -iname '*.7z' -o -iname '*.rar' \) -size +100M | head -1)
           if [ -n "$inner" ]; then mkdir in2 && "$Z" x -y -oin2 "$inner" >/dev/null && rm -rf in && mv in2 in; fi
-          # the game folder: the one with sh3.exe and data/
-          exe=$(find in -type f -iname sh3.exe | while read -r f; do [ -d "$(dirname "$f")/data" ] && echo "$f"; done | head -1)
+          # the game folder: the one with sh3.exe and data/ (in any case: DATA from a CD, say)
+          exe=$(find in -type f -iname sh3.exe | while read -r f; do
+                  [ -n "$(find "$(dirname "$f")" -mindepth 1 -maxdepth 1 -type d -iname data)" ] && echo "$f"; done | head -1)
           [ -n "$exe" ] || { echo "::error::No Silent Hill 3 game folder in the download (one with sh3.exe and a data folder). Use your installed PC game's folder, zipped, or the game's ISO."; exit 1; }
           mv "$(dirname "$exe")" game && rm -rf in
           [ -f game/sh3.exe ] || mv "game/$(basename "$exe")" game/sh3.exe
+          # data/ and savedata/ in lowercase: the zips take those two, and the app looks for savedata/ (the files in
+          # them can keep their case: the app finds those in any case)
+          for d in game/*/; do d=${d%/}; n=$(basename "$d" | tr 'A-Z' 'a-z')
+            case "$n" in data|savedata) [ -e "game/$n" ] || mv "$d" "game/$n" ;; esac; done
           case " $EXE_SHA1 " in *" $(sha1sum game/sh3.exe | cut -d' ' -f1) "*) ;;
             *) echo "::error::Your sh3.exe is not the version the port is made for (the PC release's original exe, 3,338,240 bytes). Use an unmodified copy of the game."; exit 1 ;;
           esac
