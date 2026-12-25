@@ -143,6 +143,14 @@ jobs:
           ref: ${{ env.PORT_REF }}
           path: port
 
+      - uses: actions/checkout@v4
+        with:
+          path: mine
+          sparse-checkout: |
+            ios
+            icon.png
+          sparse-checkout-cone-mode: false
+
       - name: sh3.exe from your game files (the start of SH3-game-1.zip)
         env:
           GH_TOKEN: ${{ github.token }}
@@ -222,6 +230,16 @@ jobs:
           day=$(date -u +%F); echo "SW_BUILD_DATE=$day" >> "$GITHUB_ENV"
           /usr/libexec/PlistBuddy -c "Add :SWBuildNumber string $GITHUB_RUN_NUMBER" -c "Add :SWBuildDate string $day" \
             build/SH3.app/Info.plist
+          # The app icon: this repo's ios/AppIcon.xcassets, or your own picture if you add icon.png
+          # (1024 x 1024) at the top of your copy. Never stops the build: no icon is only a warning.
+          if [ -f mine/icon.png ]; then sips -z 1024 1024 -s format png mine/icon.png \
+            --out mine/ios/AppIcon.xcassets/AppIcon.appiconset/Icon-1024.png >/dev/null && echo "icon: your icon.png"; fi
+          if xcrun actool mine/ios/AppIcon.xcassets --compile build/SH3.app --platform iphoneos \
+               --minimum-deployment-target 15.0 --app-icon AppIcon --target-device iphone --target-device ipad \
+               --output-partial-info-plist icon.plist > actool.log 2>&1 &&
+             /usr/libexec/PlistBuddy -c "Merge icon.plist" build/SH3.app/Info.plist; then
+            echo "icon: $(ls build/SH3.app | grep -c AppIcon) pictures and Assets.car"
+          else echo "::warning::The app icon was not added (the app works, with a blank icon)"; tail -5 actool.log; fi
           mkdir Payload && cp -R build/SH3.app Payload/ && zip -qr SH3.ipa Payload
           echo "SH3.ipa: $(du -h SH3.ipa | cut -f1)"
 
